@@ -43,7 +43,7 @@ const SignupPage = ({ onLogin }) => {
         <CardHeader className="space-y-4 text-center">
           <div className="flex justify-center mb-4">
             <img 
-              src="https://customer-assets.emergentagent.com/job_trial-vitals-tracker/artifacts/chkhkfnh_image%20%282%29.png" 
+              src="https://customer-assets.emergentagent.com/job_trial-vitals-tracker/artifacts/wwgmbv4l_1639741901981%20%281%29.jpg" 
               alt="Yantram Medtech Logo" 
               className="h-24 w-auto"
               data-testid="company-logo"
