@@ -164,44 +164,38 @@ const Dashboard = ({ user, onLogout }) => {
                 Add Patient
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto" data-testid="add-patient-dialog">
+            <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto" data-testid="add-patient-dialog">
               <DialogHeader>
-                <DialogTitle>Add New Patient</DialogTitle>
-                <DialogDescription>
-                  Enter patient details to add them to the clinical trial.
+                <DialogTitle className="text-2xl font-bold text-white bg-blue-600 -m-6 mb-4 p-4 rounded-t-lg">
+                  Add Patient
+                </DialogTitle>
+                <DialogDescription className="text-lg font-semibold text-gray-700 mb-4">
+                  Enter details Below
                 </DialogDescription>
               </DialogHeader>
-              <form onSubmit={handleAddPatient} className="space-y-4 mt-4">
+              <form onSubmit={handleAddPatient} className="space-y-5 mt-2">
                 <div className="space-y-2">
-                  <Label htmlFor="patient_name">Patient Name *</Label>
+                  <Label htmlFor="patient_name" className="text-sm font-semibold">Name *</Label>
                   <Input
                     id="patient_name"
+                    placeholder="Enter patient name"
                     value={newPatient.patient_name}
                     onChange={(e) =>
                       setNewPatient({ ...newPatient, patient_name: e.target.value })
                     }
                     required
+                    className="h-11"
                     data-testid="patient-name-input"
                   />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="patient_id">Patient ID *</Label>
-                  <Input
-                    id="patient_id"
-                    value={newPatient.patient_id}
-                    onChange={(e) =>
-                      setNewPatient({ ...newPatient, patient_id: e.target.value })
-                    }
-                    required
-                    data-testid="patient-id-input"
-                  />
-                </div>
+                
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="age">Age *</Label>
+                    <Label htmlFor="age" className="text-sm font-semibold">Age *</Label>
                     <Input
                       id="age"
                       type="number"
+                      placeholder="Age"
                       min="0"
                       max="150"
                       value={newPatient.age}
@@ -209,56 +203,157 @@ const Dashboard = ({ user, onLogout }) => {
                         setNewPatient({ ...newPatient, age: e.target.value })
                       }
                       required
+                      className="h-11"
                       data-testid="patient-age-input"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="gender">Gender *</Label>
+                    <Label htmlFor="gender" className="text-sm font-semibold">Gender *</Label>
                     <select
                       id="gender"
                       value={newPatient.gender}
                       onChange={(e) =>
                         setNewPatient({ ...newPatient, gender: e.target.value })
                       }
-                      className="w-full h-10 px-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-full h-11 px-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
                       required
                       data-testid="patient-gender-select"
                     >
-                      <option value="Male">Male</option>
-                      <option value="Female">Female</option>
-                      <option value="Other">Other</option>
+                      <option value=\"Male\">Male</option>
+                      <option value=\"Female\">Female</option>
                     </select>
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="condition">Condition</Label>
-                  <Input
-                    id="condition"
-                    value={newPatient.condition}
-                    onChange={(e) =>
-                      setNewPatient({ ...newPatient, condition: e.target.value })
-                    }
-                    data-testid="patient-condition-input"
-                  />
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="weight" className="text-sm font-semibold">Weight (kg) *</Label>
+                    <Input
+                      id="weight"
+                      type="number"
+                      step="0.1"
+                      placeholder="Weight in kg"
+                      value={newPatient.weight}
+                      onChange={(e) =>
+                        setNewPatient({ ...newPatient, weight: e.target.value })
+                      }
+                      required
+                      className="h-11"
+                      data-testid="patient-weight-input"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-sm font-semibold">Height *</Label>
+                    <div className="flex gap-2">
+                      <Button
+                        type="button"
+                        onClick={() => setNewPatient({ ...newPatient, heightUnit: 'cm' })}
+                        className={`flex-1 h-11 ${newPatient.heightUnit === 'cm' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'}`}
+                        data-testid="height-cm-button"
+                      >
+                        cm
+                      </Button>
+                      <Button
+                        type="button"
+                        onClick={() => setNewPatient({ ...newPatient, heightUnit: 'feet' })}
+                        className={`flex-1 h-11 ${newPatient.heightUnit === 'feet' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'}`}
+                        data-testid="height-feet-button"
+                      >
+                        feet
+                      </Button>
+                    </div>
+                    <Input
+                      id="height"
+                      type="number"
+                      step="0.1"
+                      placeholder={`Height in ${newPatient.heightUnit}`}
+                      value={newPatient.height}
+                      onChange={(e) =>
+                        setNewPatient({ ...newPatient, height: e.target.value })
+                      }
+                      required
+                      className="h-11"
+                      data-testid="patient-height-input"
+                    />
+                  </div>
                 </div>
+
                 <div className="space-y-2">
-                  <Label htmlFor="admission_date">Admission Date *</Label>
-                  <Input
-                    id="admission_date"
-                    type="datetime-local"
-                    value={newPatient.admission_date}
-                    onChange={(e) =>
-                      setNewPatient({ ...newPatient, admission_date: e.target.value })
-                    }
-                    required
-                    data-testid="patient-admission-date-input"
-                  />
+                  <Label className="text-sm font-semibold">Sepsis</Label>
+                  <div className="flex gap-3">
+                    <Button
+                      type="button"
+                      onClick={() => setNewPatient({ ...newPatient, sepsis: 'YES' })}
+                      className={`flex-1 h-11 ${newPatient.sepsis === 'YES' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                      data-testid="sepsis-yes-button"
+                    >
+                      YES
+                    </Button>
+                    <Button
+                      type="button"
+                      onClick={() => setNewPatient({ ...newPatient, sepsis: 'NO' })}
+                      className={`flex-1 h-11 ${newPatient.sepsis === 'NO' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                      data-testid="sepsis-no-button"
+                    >
+                      NO
+                    </Button>
+                  </div>
                 </div>
-                <div className="flex justify-end gap-3 pt-4">
+
+                <div className="space-y-3">
+                  <Label className="text-sm font-semibold">Monitoring method</Label>
+                  <div className="space-y-2">
+                    <label className="flex items-center gap-3 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="monitoring_method"
+                        value="Nasal"
+                        checked={newPatient.monitoring_method === 'Nasal'}
+                        onChange={(e) =>
+                          setNewPatient({ ...newPatient, monitoring_method: e.target.value })
+                        }
+                        className="w-5 h-5 text-blue-600"
+                        data-testid="monitoring-nasal-radio"
+                      />
+                      <span className="text-base">Nasal</span>
+                    </label>
+                    <label className="flex items-center gap-3 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="monitoring_method"
+                        value="Oesophageal"
+                        checked={newPatient.monitoring_method === 'Oesophageal'}
+                        onChange={(e) =>
+                          setNewPatient({ ...newPatient, monitoring_method: e.target.value })
+                        }
+                        className="w-5 h-5 text-blue-600"
+                        data-testid="monitoring-oesophageal-radio"
+                      />
+                      <span className="text-base">Oesophageal</span>
+                    </label>
+                    <label className="flex items-center gap-3 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="monitoring_method"
+                        value="Rectal"
+                        checked={newPatient.monitoring_method === 'Rectal'}
+                        onChange={(e) =>
+                          setNewPatient({ ...newPatient, monitoring_method: e.target.value })
+                        }
+                        className="w-5 h-5 text-blue-600"
+                        data-testid="monitoring-rectal-radio"
+                      />
+                      <span className="text-base">Rectal</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div className="flex justify-between gap-3 pt-4 border-t">
                   <Button
                     type="button"
                     variant="outline"
                     onClick={() => setShowAddPatient(false)}
+                    className="flex-1 h-12 text-base"
                     data-testid="cancel-add-patient-button"
                   >
                     Cancel
@@ -266,7 +361,7 @@ const Dashboard = ({ user, onLogout }) => {
                   <Button
                     type="submit"
                     disabled={submitting}
-                    className="bg-blue-600 hover:bg-blue-700"
+                    className="flex-1 h-12 text-base bg-blue-600 hover:bg-blue-700"
                     data-testid="submit-add-patient-button"
                   >
                     {submitting ? 'Adding...' : 'Add Patient'}
