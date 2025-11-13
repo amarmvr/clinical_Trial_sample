@@ -184,7 +184,7 @@ const PatientDetails = ({ user, onLogout }) => {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-4">
               <img
-                src="https://customer-assets.emergentagent.com/job_trial-vitals-tracker/artifacts/chkhkfnh_image%20%282%29.png"
+                src="https://customer-assets.emergentagent.com/job_trial-vitals-tracker/artifacts/wwgmbv4l_1639741901981%20%281%29.jpg"
                 alt="Yantram Medtech Logo"
                 className="h-12 w-auto"
                 data-testid="company-logo"
