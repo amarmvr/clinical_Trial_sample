@@ -63,9 +63,14 @@ const Dashboard = ({ user, onLogout }) => {
     setSubmitting(true);
 
     try {
+      const conditionText = `Weight: ${newPatient.weight}kg, Height: ${newPatient.height}${newPatient.heightUnit}, Sepsis: ${newPatient.sepsis}, Monitoring: ${newPatient.monitoring_method}`;
+      
       const patientData = {
-        ...newPatient,
+        patient_name: newPatient.patient_name,
+        patient_id: newPatient.patient_id,
         age: parseInt(newPatient.age),
+        gender: newPatient.gender,
+        condition: conditionText,
         admission_date: new Date(newPatient.admission_date).toISOString(),
       };
 
@@ -78,6 +83,11 @@ const Dashboard = ({ user, onLogout }) => {
         patient_id: '',
         age: '',
         gender: 'Male',
+        weight: '',
+        height: '',
+        heightUnit: 'cm',
+        sepsis: 'NO',
+        monitoring_method: 'Nasal',
         condition: '',
         admission_date: new Date().toISOString().slice(0, 16),
       });
