@@ -282,15 +282,15 @@ const PatientDetails = ({ user, onLogout }) => {
               <table className="min-w-full border-collapse">
                 <thead>
                   <tr className="bg-gray-50">
-                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">Time</th>
-                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">Trial Device (°C)</th>
-                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">Probe (°C)</th>
-                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700 bg-blue-50">Room Temp (°C)</th>
-                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700 bg-blue-50">Body Temp (°C)</th>
-                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">Heart Rate</th>
-                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">SpO2 (%)</th>
+                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">Time of each trial device (NV Core) sample taken</th>
+                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">Trial device (NV Core) Reading (°C)</th>
+                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">Rectal/Oesophageal/Nasal Reading (°C)</th>
+                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700 bg-blue-50">Thermometer Readings - Room Temperature (°C)</th>
+                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700 bg-blue-50">Thermometer Readings - Body Temperature (°C)</th>
+                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">Heart Rate (bpm)</th>
+                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">SpO2 (in %)</th>
                     <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">BP (mm Hg)</th>
-                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">Medications</th>
+                    <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">Medications Given</th>
                     <th className="border border-gray-300 px-2 py-2 text-xs font-semibold text-gray-700">Action</th>
                   </tr>
                 </thead>
