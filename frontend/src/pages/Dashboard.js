@@ -32,6 +32,11 @@ const Dashboard = ({ user, onLogout }) => {
     patient_id: '',
     age: '',
     gender: 'Male',
+    weight: '',
+    height: '',
+    heightUnit: 'cm',
+    sepsis: 'NO',
+    monitoring_method: 'Nasal',
     condition: '',
     admission_date: new Date().toISOString().slice(0, 16),
   });
